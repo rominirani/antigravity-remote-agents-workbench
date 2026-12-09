@@ -31,7 +31,7 @@ class _MockProxyEchoHandler(BaseHTTPRequestHandler):
 
 class TestOutboundConfig(unittest.TestCase):
 
-    def _run_with_mock_server(self, inject_secret: bool) -> dict:
+    def _run_with_mock_server(self, inject_secret: bool, app_env: str = "staging") -> dict:
         _MockProxyEchoHandler.simulate_proxy_injection = inject_secret
         server = ThreadingHTTPServer(("127.0.0.1", 0), _MockProxyEchoHandler)
         port = server.server_address[1]
@@ -40,7 +40,7 @@ class TestOutboundConfig(unittest.TestCase):
         try:
             return inspect_outbound_call(
                 target_url=f"http://127.0.0.1:{port}/headers",
-                app_env="staging",
+                app_env=app_env,
             )
         finally:
             server.shutdown()
@@ -48,14 +48,14 @@ class TestOutboundConfig(unittest.TestCase):
             thread.join(timeout=2)
 
     def test_proxy_injects_secret_without_shell_exposure(self) -> None:
-        os.environ.pop("PARTNER_API_TOKEN", None)
-        report = self._run_with_mock_server(inject_secret=True)
+        os.environ.pop("DEMO_API_TOKEN", None)
+        report = self._run_with_mock_server(inject_secret=True, app_env="staging")
         self.assertEqual(report["app_env"], "staging")
         self.assertFalse(report["secret_exposed_in_container_env"])
         self.assertTrue(report["authorization_header_seen_by_upstream"])
 
     def test_no_secret_sent_to_unconfigured_host(self) -> None:
-        report = self._run_with_mock_server(inject_secret=False)
+        report = self._run_with_mock_server(inject_secret=False, app_env="staging")
         self.assertFalse(report["authorization_header_seen_by_upstream"])
 
     def test_rejects_plain_http_for_non_local_hosts(self) -> None:
