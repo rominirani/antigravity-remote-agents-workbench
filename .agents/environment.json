@@ -1,0 +1,9 @@
+{
+  "install": "python3 --version",
+  "terminals": [
+    {
+      "name": "checkin-dashboard",
+      "command": "python3 01-cloud-preview-dashboard/app.py"
+    }
+  ]
+}
