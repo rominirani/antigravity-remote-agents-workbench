@@ -41,13 +41,12 @@ Attach this GitHub repository to a Remote Project in [Google Antigravity](https:
 
 ### 1. Try It in Antigravity Remote Agents
 1. Fork this repository if you want to commit and push changes in the **Review** pane.
-2. Open [antigravity.google.com](https://antigravity.google.com) (or the Antigravity Desktop App), click the project selector in the message box, choose **Remote > GitHub Repositories**, and pick your repository.
-3. Send a short first message to start the cloud container (for example: `List the files in 01-static-site/ and confirm Python 3 is available.`).
-4. Click **Terminal** in the **Overview** panel on the right and launch the static web server:
-   ```bash
-   python3 -m http.server 8080 --directory 01-static-site --bind 127.0.0.1
+2. Open [antigravity.google.com](https://antigravity.google.com) (or the Antigravity Desktop App), click the project selector in the message box, choose **Remote > GitHub Repositories**, and pick your repository. *(Remote Agents clone attached repos under `<github-owner>/antigravity-remote-agents-workbench` inside the cloud workspace.)*
+3. Send a first prompt asking the agent to start the static web server so Antigravity surfaces the clickable preview card right in chat:
+   ```text
+   Inside the attached `antigravity-remote-agents-workbench` repository folder, list the files in `01-static-site/` and start `python3 -m http.server 8080 --directory 01-static-site --bind 127.0.0.1` in the background (running from the repository root) so I can preview http://localhost:8080.
    ```
-5. Open **Live App Preview**, ask the Remote Agent to fix the starter text and broken button and verify with the **Cloud Browser**, then open **Review** to inspect diffs, stage, commit, and push.
+4. Click the **preview card** in the agent's reply to view the live page, open **Terminal** in the **Overview** panel (`cd <github-owner>/antigravity-remote-agents-workbench`) to inspect the container directly, ask the agent to fix the starter text and broken button and test with the **Cloud Browser**, then open **Review** to inspect diffs, stage, commit, and push.
 
 ### 2. Verify Locally (Optional)
 
