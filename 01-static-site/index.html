@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'">
+  <title>Workshop Check-In Status</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <p class="badge" id="status-banner">Registration Status: CLOSED (Draft)</p>
+    <h1>Customer Workshop Check-In</h1>
+    <p class="subtitle">Simple static page served inside an Antigravity Remote Agent container.</p>
+
+    <section class="cards">
+      <div class="card">
+        <span class="label">Confirmed Seats</span>
+        <strong class="value" id="seat-count">0 Confirmed Seats</strong>
+      </div>
+      <div class="card">
+        <span class="label">Venue Room</span>
+        <strong class="value">Cloud Room A</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <button type="button" id="toggle-menu-btn" class="btn">Show Catering Menu</button>
+      <div id="catering-panel" class="menu hidden">
+        <h2>Catering Lunch Counts</h2>
+        <ul>
+          <li>Standard: 3</li>
+          <li>Vegetarian: 2</li>
+          <li>Vegan: 1</li>
+          <li>Gluten-Free: 1</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

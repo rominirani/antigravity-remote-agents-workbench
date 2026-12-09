@@ -2,8 +2,8 @@
   "install": "python3 --version",
   "terminals": [
     {
-      "name": "checkin-dashboard",
-      "command": "python3 01-cloud-preview-dashboard/app.py"
+      "name": "static-web-server",
+      "command": "python3 -m http.server 8080 --directory 01-static-site --bind 127.0.0.1"
     }
   ]
 }

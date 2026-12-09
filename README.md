@@ -2,9 +2,9 @@
 
 ![Antigravity Remote Agents: The Cloud Workbench](assets/part-4-cloud-workbench-hero.png)
 
-Zero-setup Python starter repository for **Part 4** of the **Working Remotely with Google Antigravity** series: *Inside the New Remote Agents Cloud Workbench*.
+Zero-setup starter repository for **Part 4** of the **Working Remotely with Google Antigravity** series: *Inside the New Remote Agents Cloud Workbench*.
 
-Attach this GitHub repository to a Remote Project in [Google Antigravity](https://antigravity.google.com) to try out the expanded Remote Agents workbench right away (auto-booting `localhost:8080` via `.agents/environment.json`, Interactive Terminal, Live App Preview, Built-in Cloud Browser Agent, Git Source Control, Network Secrets, `AGENTS.md`, `.agents/skills`, Personal Skill upload, `/automation`, `/swarm`, and `agy --remote-agent`).
+Attach this GitHub repository to a Remote Project in [Google Antigravity](https://antigravity.google.com) to try out the expanded Remote Agents workbench right away: launching a simple static site via the **Interactive Terminal**, opening **Live App Preview**, testing UI fixes with the **Built-in Cloud Browser Agent**, committing and pushing from **Git Review**, protecting tokens with **Network Secrets**, loading `AGENTS.md` and `.agents/skills`, uploading a personal skill, and running `/automation`, `/swarm`, and `agy --remote-agent`.
 
 ## Series Links
 - **Part 1:** [Remote Control vs. Remote Agents & Your First "Hello World"](https://medium.com/google-cloud/working-remotely-with-google-antigravity-the-complete-3-part-guide-to-remote-control-remote-05a2703b245e)
@@ -17,50 +17,47 @@ Attach this GitHub repository to a Remote Project in [Google Antigravity](https:
 ```text
 .
 ├── .agents/
-│   ├── environment.json                     # Auto-starts the dashboard on http://127.0.0.1:8080
+│   ├── environment.json                     # Example repo setup config (and /env-setup reference)
 │   └── skills/
-│       └── checkin-api-review/SKILL.md      # Repo skill loaded automatically in Remote Agents
+│       └── static-site-review/SKILL.md      # Repo skill loaded automatically in Remote Agents
 ├── AGENTS.md                                # Repo rules loaded automatically in Remote Agents
-├── 01-cloud-preview-dashboard/
-│   ├── workshop_registrations.csv           # 9-row workshop CSV (1 duplicate + 1 cancelled -> 7 confirmed)
-│   ├── app.py                               # Buggy starter web dashboard (Python stdlib only)
-│   ├── app_fixed.py                         # Verified fixed reference implementation (TEST_FIXED=1)
-│   └── test_app.py                          # 4 unit tests (dedup, masking, filter, live HTTP & CSP)
+├── 01-static-site/
+│   ├── index.html                           # Simple static workshop check-in page (starter draft)
+│   ├── styles.css                           # Clean page styling
+│   └── app.js                               # Button toggle script with 1 intentional element-ID bug
 ├── 02-secrets-and-env-check/
 │   ├── check_outbound_config.py             # Verifies Network Secrets proxy injection vs. Environment Variables
 │   └── test_outbound_config.py              # 3 unit tests with a local 127.0.0.1 mock echo server
 ├── 03-personal-skill-upload/
 │   └── release-readiness-checklist/SKILL.md # Standalone 4 KB skill folder to upload in Customizations > Skills
-└── assets/                                  # Editorial diagrams & verified dashboard preview screenshot
+└── assets/                                  # Editorial diagrams & verified static site preview screenshot
 ```
 
 ## Prerequisites
-- **Zero external packages required:** Everything uses the Python 3 standard library only (no `pip install` or `npm install`).
+- **Zero external packages required:** Demo 1 uses static HTML/CSS/JS served by Python's built-in `http.server`, and Demo 2 uses the Python 3 standard library only.
 - **For Remote Agents:** A personal Google Account on **Google AI Pro** or **Google AI Ultra** at [antigravity.google.com](https://antigravity.google.com) (or Antigravity App / Antigravity CLI `agy` v1.4.12+).
 
 ## Quickstart
 
 ### 1. Try It in Antigravity Remote Agents
-1. Open [antigravity.google.com](https://antigravity.google.com) (or the Antigravity Desktop App) and open the project selector in the message box.
-2. Choose **Remote > GitHub Repositories** and select this repository.
-3. Because `.agents/environment.json` sits at the repo root, Remote Agents automatically starts `01-cloud-preview-dashboard/app.py` on `http://127.0.0.1:8080`, loads `AGENTS.md`, and loads `.agents/skills/checkin-api-review/SKILL.md`.
-4. Open **Terminal** in the Overview panel to run `curl -s http://127.0.0.1:8080/api/summary`, open the **Live App Preview**, ask the agent to fix both bugs and test with the cloud browser, and inspect the diff in the **Review** pane.
+1. Fork this repository if you want to commit and push changes in the **Review** pane.
+2. Open [antigravity.google.com](https://antigravity.google.com) (or the Antigravity Desktop App), click the project selector in the message box, choose **Remote > GitHub Repositories**, and pick your repository.
+3. Send a short first message to start the cloud container (for example: `List the files in 01-static-site/ and confirm Python 3 is available.`).
+4. Click **Terminal** in the **Overview** panel on the right and launch the static web server:
+   ```bash
+   python3 -m http.server 8080 --directory 01-static-site --bind 127.0.0.1
+   ```
+5. Open **Live App Preview**, ask the Remote Agent to fix the starter text and broken button and verify with the **Cloud Browser**, then open **Review** to inspect diffs, stage, commit, and push.
 
 ### 2. Verify Locally (Optional)
 
 ```bash
-# Demo 1: Starter intentionally fails 3 of 4 tests
-python3 -m unittest discover -s 01-cloud-preview-dashboard -v
+# Demo 1: Serve the static page locally on http://127.0.0.1:8080
+python3 -m http.server 8080 --directory 01-static-site --bind 127.0.0.1
 
-# Demo 1: Verified fixed reference passes all 4 tests
-TEST_FIXED=1 python3 -m unittest discover -s 01-cloud-preview-dashboard -v
-
-# Demo 1: Run the dashboard locally on http://127.0.0.1:8080
-python3 01-cloud-preview-dashboard/app.py
-
-# Demo 2: Verify Network Secrets vs. Environment Variables tests
+# Demo 2: Verify Network Secrets vs. Environment Variables unit tests
 python3 -m unittest discover -s 02-secrets-and-env-check -v
 ```
 
 ## Disclaimer
-The web server in `01-cloud-preview-dashboard/` is a local/sandbox tutorial demo bound strictly to `127.0.0.1` and omits production authentication and rate limiting on purpose. Do not deploy it directly to a public endpoint without adding authentication and access controls.
+The static web server command binds strictly to `127.0.0.1` for local and cloud-sandbox preview testing. Do not expose `python3 -m http.server` directly to the public internet.
