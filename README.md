@@ -10,7 +10,7 @@ Attach this GitHub repository to a Remote Project in [Google Antigravity](https:
 - **Part 1:** [Remote Control vs. Remote Agents & Your First "Hello World"](https://medium.com/google-cloud/working-remotely-with-google-antigravity-the-complete-3-part-guide-to-remote-control-remote-05a2703b245e)
 - **Part 2:** [3 Practical Use Cases for Remote Control](https://medium.com/google-cloud/working-remotely-with-antigravity-part-2-3-practical-use-cases-for-remote-control-cdb92f8dc439)
 - **Part 3:** [3 Practical Use Cases for Remote Agents](https://medium.com/google-cloud/working-remotely-with-antigravity-part-3-3-practical-use-cases-for-remote-agents-934352673c5c)
-- **Part 4:** *Inside the New Remote Agents Cloud Workbench (link coming as soon as published on Medium)*
+- **Part 4:** [Inside the New Remote Agents Cloud Workbench](https://medium.com/google-cloud/working-remotely-with-antigravity-part-4-inside-the-new-remote-agents-cloud-workbench-b14791782e88)
 
 ## Repository Layout
 
